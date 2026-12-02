@@ -1,0 +1,7 @@
+.gradle/
+build/
+app/build/
+local.properties
+backend/.env
+*.apk
+.DS_Store
