@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import http from "node:http";
 import { createServer, _internals, _resetSessionsForTests } from "./server.mjs";
 
+const originalGlobalFetch = globalThis.fetch;
+
 function withServer() {
   const server = createServer();
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
@@ -10,7 +12,7 @@ function withServer() {
 
 async function request(server, method, path, { headers = {}, body } = {}) {
   const port = server.address().port;
-  const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+  const response = await originalGlobalFetch(`http://127.0.0.1:${port}${path}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
