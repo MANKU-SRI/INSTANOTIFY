@@ -1,6 +1,8 @@
 import http from "node:http";
 import crypto from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 function loadDotEnv() {
   const path = new URL("./.env", import.meta.url);
@@ -471,7 +473,9 @@ export const _internals = {
   normalizeExpiresIn
 };
 
-const isMain = process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replace(/\\/g, "/")}`).href;
+const isMain =
+  process.argv[1] &&
+  fileURLToPath(import.meta.url) === resolve(process.argv[1]);
 if (isMain) {
   if (!config.appId || !config.appSecret) {
     console.warn("META_APP_ID and META_APP_SECRET are not set; OAuth endpoints will fail until configured.");
